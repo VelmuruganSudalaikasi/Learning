@@ -1,0 +1,4 @@
+1.  Understanding the behind the phase of algorithm in procedure in ooop programming
+2.  functional vs  procedure
+3.  why changing the state will difficult. how to write the simple code
+4.  understanding the approach deeply and prove it why it was working 

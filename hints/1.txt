@@ -1,0 +1,100 @@
+Hi Sundarram ,
+
+           Hope you are doing good. I saw that you are hiring for the software engineer role at Endace. Im interested in that postion.
+
+here is the 3 reason why im a good fit.
+
+
+
+ 1.  Relavant Experience : I have worked on gigamon(networking)
+ 2. 
+
+
+
+ Good to know you, i saw that you are hiring for the sofware Engineer at Endace. I am interested in that position.
+Below are 3 reasons why I am an ideal candidate for this role.
+
+1. I have experience in Software QA in the gigamon solution.
+
+2. We reduce the 40% overhead on customer support by filing and finding bugs earlier 
+
+3. Gigamon and Celestia are closely integrated into networking and hardware products. So I believe I am a good candidate for an Software QA role.
+
+ I have attached my resume for the same. I look forward to hearing from you soon.
+
+
+ 1. I have experinece in java ,C, networking
+ 2. 10 moths intership in gigamon(networking) , 3 moths course(embedded), 1+ year experience in Java Developer
+ 3. I have worked on the automation project (automating fish feeding(wifi,ble,nvs,http))
+
+
+
+
+Worked as Backend dev contributed to all the phase of SDLC.
+Work main Involves the schmea desgin, cratfiting good managable rest api , query optimization
+Tech involved Java , Spring boot, MySql,Postgres.
+
+
+Worked as the Software Engineering intern. Invoving in the all the SDTC all the phases
+Reduced the customer overhead 40% find cause eariler
+Learned skills, Os, networking, strategic think in critical sitution, planning ahead
+
+
+
+Poiseden:
+
+
+HOA :
+
+Poiseden:
+
+Doctor:
+user, employee, doctor,specilazation, mapping
+Doctor availablity: example monday - firday [time duration]
+Scheudle : within that availablity [spliting the slot wise,active status]
+Appointment : slotId, userId, with details
+Appointment Booking : selection of the slot, then booking , payment with booking
+how to handle the multiple booking slot.
+
+## 🔐 Authentication vs Authorization
+
+These two concepts often get mixed up, but they serve different purposes:
+
+| Concept         | Meaning                                                                 |
+|----------------|-------------------------------------------------------------------------|
+| **Authentication** | Verifying **who** the user is (e.g., login with username/password)       |
+| **Authorization**  | Verifying **what** the user is allowed to do (e.g., access admin panel) |
+
+- If a user accesses `/admin` without logging in → `401 Unauthorized`
+- If logged in but not an admin → `403 Forbidden`
+
+
+Patient flow:
+       user, patient , patient record[patientId,userId, recordId],
+        medical record[recordId, issue described here] 
+        labTest[recordId,pricriptoin]
+        pricribtion[recorId,detailsAbout current condition ], pricribtion Item[tablet,injection, what every we need, with dosage]
+
+
+communication : (using the websocket to handle the  )
+        WebSocket is a communication protocol that allows real-time, two-way interaction between a client (like a browser) and a server.
+        configuration: 
+          Included the depency: websocket , Message broker registery, register the stomp end point (for talking to the front-end)
+          
+
+
+
+
+
+
+
+
+
+              
+
+        
+
+Education:
+
+E-commerece:
+

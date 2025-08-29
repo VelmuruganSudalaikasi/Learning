@@ -1,0 +1,254 @@
+1. client Able to raise the Request, 
+2. Products CCTV, Fire, Access, PAS
+3. Installing at specific client location
+AMC / any serivce flow
+Create flow
+Client able to create/open the ticket (it will for the specific camera or entire cctv installed)
+       Type of service
+       Description:
+       Attachment optional
+       Service Status
+
+After resloving the issue vendor upload the necessary documents regarding that
+Client able to close .. or any correction needed
+
+
+       
+
+AMC :        
+ Clarification on Requirement :      
+           based on contract wise or the garantee or warantty wise.
+           client will be added by the AMC portal (Admin)
+
+
+ Client And Contract        
+
+
+ Hi Arshitha, I came across the Software Engineer role at Credit Saison India and it looks like a strong fit with my background in YOE 1+ java + sprign boot ,skills : java, Go, Mysql, REST API Desing,DataStructure & algorithims Desing Patterns, .
+
+ Hi [Recruiter’s Name], I came across the [Job Title] role at [Company Name] and it looks like a strong fit with my background in [your key skill/experience]. I’d love to connect and learn more about opportunities at [Company Name].
+
+Hi Arshitha, I came across the Software Engineer role at Credit Saison India and it aligns well with my 1+ years of experience in Java & Spring Boot, along with skills in REST API design, data structures, and design patterns.
+
+             
+
+  Design and build scalable REST API’s and integrate third party API’s
+ While you focus on one stack, you will also work on multiple stacks - Backend, Frontend, Databases, Infra, etc.
+ Unifying data structures across multiple internal built systems to ensure continuity and enhancements of functionality
+ Implement scalable, robust and highly available solutions
+ Identify and/or question problems/issues and have the ability to scope out a solution with clean modular code
+ Participate in Sprint Planning activities - sizing, estimations and assessments
+ Conduct peer to peer code reviews and write unit test cases along with your code
+ Work with the QA team to ensure that your code is always delivered on time and matching the criteria of all stories
+ Show demoes of the features and functionality you have developed.
+
+Technical and General Skills we expect you to have;
+
+ Quick learner, good at math and problem solving skills
+ Strong in communication - verbal and written
+ Fair working knowledge of design patterns
+ Good in Data Structures and writing algorithms
+ Experience working on MVC frameworks
+ 1+ year of experience in writing code in either Java, Python, Ruby or JavaScript
+ Other tech skills that we’d like you to have knowledge about: Relation DB’s, Git, Using an IDE, writing unit test cases
+ Bachelors or Master Degree - Computer Science is a plus, but not required
+ Willing to work and keep up in a fast-paced startup
+ Be open-minded and learn from your peers
+ Have fun in a collaborative work environment Skills:- Java, Data Structures, Algorithms, Scala, C++, Go Programming (Golang), Technical Architecture and Design patterns
+
+
+
+ [8/25, 6:06 PM] Velz: package com.example.demo.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "clients")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Client {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long clientId;
+
+    @Column(nullable = false, length = 100)
+    private String clientName;
+
+    @Column(length = 100)
+    private String email;
+
+    @Column(length = 20)
+    private String phone;
+
+    @Column(columnDefinition = "TEXT")
+    private String address;
+}
+[8/25, 6:06 PM] Velz: package com.example.demo.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "products")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long productId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private ProductType productType;
+
+    @Column(length = 100)
+    private String productModel;
+
+    public enum ProductType {
+        CCTV, FIRE, ACCESS, PAS
+    }
+}
+[8/25, 6:06 PM] Velz: package com.example.demo.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "installations")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Installation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long installId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id", nullable = false)
+    private Client client;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
+
+    @Column(length = 255)
+    private String location;
+
+    private LocalDate installDate;
+}
+[8/25, 6:06 PM] Velz: package com.example.demo.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "tickets")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Ticket {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long ticketId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "client_id", nullable = false)
+    private Client client;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "install_id", nullable = false)
+    private Installation installation;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private ServiceType serviceType;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(length = 255)
+    private String attachmentPath;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private TicketStatus status;
+
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public enum ServiceType {
+        AMC, REPAIR, MAINTENANCE, OTHER
+    }
+
+    public enum TicketStatus {
+        OPEN, IN_PROGRESS, RESOLVED, CLOSED, CORRECTION_NEEDED
+    }
+}
+[8/25, 6:06 PM] Velz: package com.example.demo.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "ticket_documents")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class TicketDocument {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long docId;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "ticket_id", nullable = false)
+    private Ticket ticket;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private UploadedBy uploadedBy;
+
+    @Column(length = 255)
+    private String filePath;
+
+    @Column(columnDefinition = "TEXT")
+    private String notes;
+
+    private LocalDateTime uploadedAt;
+
+    public enum UploadedBy {
+        VENDOR, CLIENT
+    }
+}           
+
+
+
+
+
+
+
+
+  
+
+
+
+
+

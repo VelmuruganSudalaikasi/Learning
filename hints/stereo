@@ -1,0 +1,53 @@
+
+# Stereotype Annotations in Spring
+
+In Spring, a **stereotype** is a specialized annotation that marks a class as a **Spring-managed component** with a specific role within an application.
+
+These annotations — `@Component`, `@Service`, `@Repository`, and `@Controller` — are detected automatically during **component scanning** and registered as beans in the Spring container.
+
+While all stereotype annotations are fundamentally specializations of the generic `@Component`, they provide **semantic meaning** and are designed for distinct architectural layers.
+
+✅ Using the correct stereotype improves:
+
+* Code readability
+* Application structure
+* Layer-specific behaviors
+
+---
+
+## Main Stereotype Annotations
+
+| Annotation          | Purpose                                                                               | Architectural Layer                  | Special Behavior                                                                                  | Example                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| **@Component**      | Generic stereotype for any Spring-managed component. Base annotation for all others.  | Any component (utility/general).     | No extra behavior; simply marks a class for component scanning.                                   | `java @Component public class MyUtilityClass { ... } `                                    |
+| **@Service**        | Identifies a class containing **business logic**.                                     | Service layer (business logic).      | Often works with `@Transactional` for transaction management.                                     | `java @Service public class OrderService { ... } `                                        |
+| **@Repository**     | Marks a class as a **data access** component (DAO).                                   | Persistence layer (data access).     | Provides **exception translation**, converting DB exceptions into Spring’s `DataAccessException`. | `java @Repository public class UserRepository { ... } `                                   |
+| **@Controller**     | Designates a class as a **Spring MVC controller** handling web requests.              | Presentation layer (web).            | Works with `@RequestMapping` to route client requests to methods.                                 | `java @Controller public class ProductController { ... } `                                |
+| **@RestController** | Shorthand for `@Controller + @ResponseBody`. Builds **REST APIs** returning JSON/XML. | RESTful web services (presentation). | Automatically serializes return values into the HTTP response body.                               | `java @RestController @RequestMapping("/api") public class ProductApiController { ... } ` |
+
+---
+
+## Why Use Specific Stereotypes Instead of Just `@Component`?
+
+1. **Semantic Clarity**
+
+   * Roles are immediately obvious.
+   * Example: `@Repository` → persistence layer, `@Service` → business logic.
+
+2. **Layer-Specific Functionality**
+
+   * `@Repository` adds **exception translation**.
+   * `@Service` often integrates with **transactions**.
+
+3. **Improved Maintainability**
+
+   * Clear separation of concerns → cleaner, scalable architecture.
+
+4. **Aspect-Oriented Programming (AOP)**
+
+   * Easier to target specific layers.
+   * Example: An aspect can apply only to `@Service` classes.
+
+---
+
+Would you like me to also create a **visual diagram (layered architecture with stereotypes)** to make this even easier to understand?

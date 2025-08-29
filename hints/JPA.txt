@@ -1,0 +1,288 @@
+JPA :
+    relationship :
+            OneToOne(eager  fetch uses the join)
+            OneToMany (lazy fetch )(left join)
+            ManyToOne (eager fetch )(join)
+            ManyToMany (lazy fetch )(left join)
+
+            In all of the relationship we would use mappedBy using the non-owning side
+
+
+            | Value           | What it does                                                                                                                                                                                               |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **none**        | 🚫 Hibernate does nothing with the schema. You manage everything manually (create tables, alter schema, etc.). This is usually the safest option in production.                                            |
+| **validate**    | ✅ Hibernate checks if the tables/columns match your entity mappings. If something doesn’t match, the app fails to start. No schema changes are made.                                                       |
+| **update**      | 🔄 Hibernate automatically updates the schema to match your entities (adds new columns, creates tables if missing). ⚠️ Won’t remove old columns/tables, so it’s safe-ish for dev, but risky in production. |
+| **create**      | 🏗️ Drops **everything** and re-creates the schema on every startup. Good for quick testing, but **you lose all data** on restart.                                                                         |
+| **create-drop** | 🏗️ Same as `create`, but also drops the schema when the SessionFactory is closed (i.e., when the app stops). Useful for integration tests.                                                                |
+
+
+            what is the difference between the @Column and @JoinColumn in the spring boot
+            @Colum -> specific the table filed name properieties
+            @JoinColumn -> used to speficiy the relationship with properities 
+            
+            Syntax :
+                non-owning side :@Column(mappedBy="reference")
+
+                Example :
+                        User{
+                           @JoinColumn(name="address",mappedBy="user") 
+                           private Address address;
+
+                        }
+
+                why many to many having the separate table:
+                 consider the OneToMany
+
+                 Address{userID}
+                 user{}
+
+                 OR
+
+                AddressState{}
+                user{stateId}
+
+                one side is common another side is growing
+
+                in many to many:
+
+                AddressState{userId}
+                user{stateId}
+                
+                In this case one user have two or more state vice verca
+                means duplicate will occure to avoid that we go with separate table
+
+                @JoinTable(
+                  name="joinedTable"
+                  joinColumns=@JoinColumn(name,),
+                  inverseColumns=@JoinColumn(name,)
+
+                )
+                private List<AddressState>
+
+                Student{
+
+                }
+                Course{
+
+
+                }
+                join_table
+                student_and_course
+                studentId courseId
+
+                from the StudentSide : 
+                select  c from the course 
+                join join_table as cc  on couseId = c.id
+                join student as ccc on cc.studentId = ccc.studentId
+
+                Default Behaviour of the manytomany relationship:
+                studentRepository.findAll();
+
+                Exectued Query:
+                select s.id, s.name from student s;
+                  student.getCourse(); lazy loading n+1 problems
+
+                select c.id, c.title
+                from course c
+                inner join student_course sc on c.id = sc.course_id
+                where sc.student_id = ?;
+
+
+                 //using the join fetch 
+                @Query("select distinct c from Course c join fetch c.students")
+                List<Course> findAllWithStudents();
+
+
+                select distinct s.id, s.name, c.id, c.title
+                from student s
+                join student_course sc on s.id = sc.student_id
+                join course c on c.id = sc.course_id;
+
+                SaveAndFlush() // save(in the transaction means wait) and flush 
+
+
+                
+
+
+                    
+2. orphanRemoval = true
+
+This tells JPA:
+
+"If a child (Item) is removed from the parent's (User) collection, then also delete it from the database."
+
+For example:
+
+User user = userRepository.findById(1).get();
+user.getUserItems().remove(0);   // remove first item from list
+userRepository.save(user);       // item is also deleted from DB
+
+
+cascade = REMOVE
+
+Means:
+
+"If the parent is deleted, then also delete all the children."
+
+It only applies when you remove the parent entity.
+
+
+
+
+
+                1. cascade = CascadeType.ALL
+
+        This tells JPA/Hibernate:
+ 
+     "Whatever you do to the parent (User), also do it to the children (Item)."
+        That means:
+
+      PERSIST → When you save a User, all its Items are saved automatically.
+
+      MERGE → When you update a User, its Items are updated automatically.
+
+      REMOVE → When you delete a User, all its Items are deleted too.
+
+      REFRESH → If you refresh the User from DB, items are refreshed too.
+
+      DETACH → If you detach the User from persistence context, its items are detached too.
+
+
+
+
+
+Developer Pain Points (Summary List)
+
+NonUniqueResultException → DB has duplicate rows where only one expected.
+
+NoResultException → Query expected 1, got none.
+
+EntityExistsException → Trying to insert an already existing entity.
+
+LazyInitializationException → Accessing relation outside transaction/session.
+
+ConstraintViolationException → Breaking unique/FK rule in DB.
+
+TransientPropertyValueException → Trying to save a child without cascade.
+
+DataIntegrityViolationException → DB-level violation, wrapped by Spring.
+
+                 
+
+
+
+
+1. The Relationships Explained with Examples
+Think of relationships from the perspective of the object you are currently in.
+
+a) @OneToOne
+Meaning: A single instance of the source entity is associated with a single instance of the target entity. It's a strict one-to-one pairing.
+
+Real-World Example: A User has one Address. An Address belongs to one User.
+
+Owning Side: Typically, the table with the foreign key is the owning side. We use mappedBy on the inverse side.
+
+Code Example:
+
+java
+@Entity
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+
+    @OneToOne(mappedBy = "user") // Inverse side (non-owning)
+    private Address address;
+    // getters, setters...
+}
+
+@Entity
+public class Address {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String street;
+
+    @OneToOne
+    @JoinColumn(name = "user_id") // Owning side: owns the foreign key
+    private User user;
+    // getters, setters...
+}
+b) @ManyToOne / @OneToMany
+These are two sides of the same most common relationship.
+
+@ManyToOne (Owning Side): Many instances of the source entity can be associated with one instance of the target entity.
+
+Example: Many Employees work in one Department.
+
+@OneToMany (Inverse Side): One instance of the source entity can be associated with many instances of the target entity.
+
+Example: One Department has many Employees.
+
+Code Example (Bidirectional):
+
+java
+@Entity
+public class Department {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+
+    @OneToMany(mappedBy = "department") // Inverse side
+    private List<Employee> employees = new ArrayList<>();
+    // getters, setters...
+}
+
+@Entity
+public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+
+    @ManyToOne // Owning side: has the FK column 'department_id'
+    @JoinColumn(name = "department_id")
+    private Department department;
+    // getters, setters...
+}
+c) @ManyToMany
+Meaning: Many instances of the source entity can be associated with many instances of the target entity. This requires a join table in the database.
+
+Real-World Example: A Student can enroll in many Courses. A Course can have many Students.
+
+Owning Side: Either side can be the owner. One side uses mappedBy, the other uses @JoinTable.
+
+Code Example:
+
+java
+@Entity
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+
+    @ManyToMany(mappedBy = "students") // Inverse side
+    private List<Course> courses = new ArrayList<>();
+    // getters, setters...
+}
+
+@Entity
+public class Course {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String title;
+
+    @ManyToMany
+    @JoinTable(
+        name = "student_course", // Name of the join table
+        joinColumns = @JoinColumn(name = "course_id"), // FK to this (Course) table
+        inverseJoinColumns = @JoinColumn(name = "student_id") // FK to the other (Student) table
+    )
+    private List<Student> students = new ArrayList<>(); // Owning side
+    // getters, setters...
+}

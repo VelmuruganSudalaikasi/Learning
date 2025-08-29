@@ -1,0 +1,25 @@
+Best way to learn is working not reading
+
+Reading + working = new skill learning
+
+1. applying and learning
+2  ceritification
+3. communication
+
+Use book for learning: you got stuck some where without connection fully
+Try to communicate the scenario. Then ask to same scenario description with the minial words
+
+
+Table desing:
+            Try to create the table for problem
+            Then ask to create the chatgpt to improve the desing and praticies
+
+Learn the datastructure :            
+
+
+
+
+Need improvements:
+        Implementation 
+        communication
+        

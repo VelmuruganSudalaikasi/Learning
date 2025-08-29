@@ -1,0 +1,59 @@
+Great question! In SQL, the `CAST()` function is used to convert one data type into another. The available types you can cast to depend on the database system you're using (like MySQL, SQL Server, PostgreSQL, Oracle, etc.). Here's a breakdown of commonly supported data types you can cast to:
+
+---
+
+### 🔢 Numeric Types
+- `INT`, `INTEGER`
+- `BIGINT`
+- `SMALLINT`, `TINYINT`
+- `DECIMAL`, `NUMERIC`
+- `FLOAT`, `REAL`
+- `DOUBLE`
+
+---
+
+### 📅 Date & Time Types
+- `DATE`
+- `DATETIME`
+- `TIME`
+- `TIMESTAMP`
+- `SMALLDATETIME` (SQL Server)
+
+---
+
+### 🔤 String Types
+- `CHAR`, `VARCHAR`
+- `TEXT`
+- `NCHAR`, `NVARCHAR`, `NTEXT` (for Unicode text)
+
+---
+
+### 💾 Binary Types
+- `BINARY`, `VARBINARY`
+- `IMAGE` (SQL Server)
+
+---
+
+### 🧠 Other Types
+- `BIT` (Boolean-like)
+- `XML` (SQL Server)
+- `SQL_VARIANT` (SQL Server)
+- `ROWID`, `UROWID` (Oracle)
+- `RAW` (Oracle)
+
+---
+
+### 🧪 Examples
+
+```sql
+-- Convert a float to integer
+SELECT CAST(25.65 AS INT);
+
+-- Convert a string to datetime
+SELECT CAST('2025-08-26' AS DATETIME);
+
+-- Convert a number to varchar
+SELECT CAST(123 AS VARCHAR(10));
+```
+
+If you're using a specific database system, I can tailor the list to that engine. Want to dive into how `CAST()` compares to `CONVERT()` or `TO_CHAR()` in other systems?

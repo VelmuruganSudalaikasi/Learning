@@ -1,0 +1,51 @@
+Absolutely! Here's how you can use `DATE_ADD()` and `DATE_SUB()` in MySQL with practical examples:
+
+---
+
+### 📅 `DATE_ADD()` – Add Interval to a Date
+
+```sql
+SELECT DATE_ADD('2025-08-26', INTERVAL 10 DAY) AS NewDate;
+```
+
+**Result:** `'2025-09-05'`  
+This adds 10 days to August 26, 2025.
+
+You can also add months, years, hours, etc.:
+
+```sql
+SELECT DATE_ADD('2025-08-26 14:00:00', INTERVAL 2 HOUR) AS NewDateTime;
+```
+
+---
+
+### ⏳ `DATE_SUB()` – Subtract Interval from a Date
+
+```sql
+SELECT DATE_SUB('2025-08-26', INTERVAL 7 DAY) AS PreviousDate;
+```
+
+**Result:** `'2025-08-19'`  
+This subtracts 7 days from August 26, 2025.
+
+Or subtract months:
+
+```sql
+SELECT DATE_SUB('2025-08-26', INTERVAL 1 MONTH) AS OneMonthAgo;
+```
+
+---
+
+### 🔄 Use in a Table Query
+
+Assuming you have a table called `orders` with a column `order_date`, you can do:
+
+```sql
+SELECT * 
+FROM orders 
+WHERE order_date >= DATE_SUB(NOW(), INTERVAL 30 DAY);
+```
+
+This fetches all orders from the last 30 days.
+
+Want to see how to combine these with `DATEDIFF()` or `DATE_FORMAT()` for reporting? I can show you that too!

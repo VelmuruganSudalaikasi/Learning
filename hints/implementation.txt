@@ -1,0 +1,7 @@
+Do :
+  slove the problem then come to alogrithm
+  In algorithm , sometimes slove the concepts easily becasue of mutation property(Need pratice and overview of the algorithm is improtatn)
+  1. clear step by step algorithm easy to write
+  2. randomly mutating the variable leads to bad algorithm
+  3. break down then start
+

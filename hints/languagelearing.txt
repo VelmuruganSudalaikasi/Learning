@@ -1,0 +1,3 @@
+Learn the basic datatypes and loops , manipulation 
+   then create the simple project
+    
